@@ -1,64 +1,28 @@
-# pfam-scan
+# PfamScan
 
-TAFFISH wrapper for the official PfamScan 1.6 `pfam_scan.pl` script, a Perl
-tool for scanning FASTA sequences against Pfam profile HMM libraries with
-HMMER.
+PfamScan searches protein sequences against a user-supplied Pfam library and reports matching domains.
 
-Package identity:
+> If you use TAFFISH in your research, please [cite the TAFFISH paper](https://doi.org/10.1093/bioinformatics/btag825).
 
-- name: `pfam-scan`
-- command: `taf-pfam-scan`
-- version: `1.6-r1`
-- kind: `tool`
-- image: `ghcr.io/taffish/pfam-scan:1.6-r1`
-- upstream: official Pfam FTP Tools `PfamScan.tar.gz`
-- default upstream command: `pfam_scan.pl`
-- runtime version: `pfam_scan.pl` script variable and ChangeLog version `1.6`
-- app license: Apache-2.0
-- upstream license: GPL-2.0-or-later
+**TAFFISH Tool** · `pfam-scan` · `1.6-r1` · [Upstream](https://pfam-docs.readthedocs.io/en/latest/ftp-site.html) · [TAFFISH Hub](https://taffish.github.io/en/apps/pfam-scan/1.6-r1/)
 
-## Upstream Choice
-
-This app packages the official Pfam FTP Tools tarball:
-
-- <https://ftp.ebi.ac.uk/pub/databases/Pfam/Tools/>
-- <https://ftp.ebi.ac.uk/pub/databases/Pfam/Tools/PfamScan.tar.gz>
-
-The official Pfam documentation states that the FTP `Tools` directory contains
-the code for running `pfam_scan.pl`, and that `PfamScan.tar.gz` is the HMMER3
-compatible tool package. The tarball URL itself is not versioned, but the
-included `pfam_scan.pl` and `ChangeLog` identify the current script version as
-`1.6`. The Dockerfile pins the tarball SHA-256 checksum:
-
-```text
-365c96bc150d5057349c3016d62667c58cb33afcfb6329457ae16ab5aae4f401
-```
-
-The GitHub repository `aziele/pfam_scan` is a third-party Python
-reimplementation and is not the upstream source used by this app.
+**[Installation](#installation) · [Data and Databases](#data-and-databases) · [Quick Start](#quick-start) · [Usage](#usage) · [Inputs and Outputs](#inputs-and-outputs) · [Technical Details](#technical-details) · [Citation](#license-and-citation)**
 
 ## Installation
 
-Install from the public TAFFISH Hub index:
+New to TAFFISH? [Install TAFFISH](https://github.com/taffish/taffish-docs/blob/main/en/quick-start.en.md#install-taffish) and prepare a supported container backend first.
+
+Container platforms: `linux/amd64`, `linux/arm64`.
 
 ```sh
 taf update
-taf install pfam-scan
-```
-
-Install the exact release:
-
-```sh
 taf install pfam-scan 1.6-r1
 ```
 
-For local testing before the app is published to the public index:
+## Data and Databases
 
-```sh
-taf install --from .
-```
-
-## Database Boundary
+<details>
+<summary>Database Boundary</summary>
 
 This app intentionally does not bundle the production Pfam database. Pfam-A
 HMMs, metadata, pressed HMM indexes, and active-site data are scientific
@@ -97,7 +61,39 @@ taf-pfam-scan hmmpress "$PWD/pfamdb/Pfam-A.hmm"
 For reproducible projects, record the Pfam release, download date, and
 checksums of the downloaded database files.
 
+</details>
+
+## Quick Start
+
+Use uniquely named protein sequences in `proteins.faa` and a prepared `pfamdb/` containing `Pfam-A.hmm`, its pressed indexes and `Pfam-A.hmm.dat`.
+
+```sh
+taf-pfam-scan-v1.6-r1  -fasta proteins.faa  -dir "$PWD/pfamdb"  -cpu 8  -outfile proteins.pfam.txt
+```
+
+Inspect the tabular matches and header comments in `proteins.pfam.txt`.
+
 ## Usage
+
+### Upstream Choice
+
+This app packages the official Pfam FTP Tools tarball:
+
+- <https://ftp.ebi.ac.uk/pub/databases/Pfam/Tools/>
+- <https://ftp.ebi.ac.uk/pub/databases/Pfam/Tools/PfamScan.tar.gz>
+
+The official Pfam documentation states that the FTP `Tools` directory contains
+the code for running `pfam_scan.pl`, and that `PfamScan.tar.gz` is the HMMER3
+compatible tool package. The tarball URL itself is not versioned, but the
+included `pfam_scan.pl` and `ChangeLog` identify the current script version as
+`1.6`. The Dockerfile pins the tarball SHA-256 checksum:
+
+```text
+365c96bc150d5057349c3016d62667c58cb33afcfb6329457ae16ab5aae4f401
+```
+
+The GitHub repository `aziele/pfam_scan` is a third-party Python
+reimplementation and is not the upstream source used by this app.
 
 Show TAFFISH app help:
 
@@ -178,7 +174,17 @@ For option-leading arguments sent to the default upstream command
 taf-pfam-scan -- -h
 ```
 
-## Inputs
+### TAFFISH help
+
+```sh
+taf-pfam-scan-v1.6-r1 --help
+```
+
+See [this release on TAFFISH Hub](https://taffish.github.io/en/apps/pfam-scan/1.6-r1/) for the original help and, where available, structured guides, parameters and command previews.
+
+## Inputs and Outputs
+
+### Inputs
 
 The main upstream path expects FASTA protein sequences. With `-translate`, the
 upstream script treats input as DNA and calls the HMMER 2.3.2 `translate`
@@ -187,7 +193,7 @@ helper before scanning.
 Each FASTA sequence must have a unique non-empty name. `pfam_scan.pl` uses the
 text between `>` and the first whitespace character as the sequence name.
 
-## Outputs
+### Outputs
 
 Default output is the classic `pfam_scan.pl` text table with header comments.
 Important columns include:
@@ -206,7 +212,58 @@ Important columns include:
 
 JSON output is available with `-json` or `-json pretty`.
 
-## What Is Packaged
+## Technical Details
+
+Release: [v1.6-r1](https://github.com/taffish/pfam-scan/tree/v1.6-r1) · [Package manifest](https://github.com/taffish/pfam-scan/blob/6f1d9689a2f9e109c89aee9609067d397cdcb00e/taffish.toml) · Image: `ghcr.io/taffish/pfam-scan:1.6-r1`
+
+<details>
+<summary>Package overview</summary>
+
+TAFFISH wrapper for the official PfamScan 1.6 `pfam_scan.pl` script, a Perl
+tool for scanning FASTA sequences against Pfam profile HMM libraries with
+HMMER.
+
+Package identity:
+
+- name: `pfam-scan`
+- command: `taf-pfam-scan`
+- version: `1.6-r1`
+- kind: `tool`
+- image: `ghcr.io/taffish/pfam-scan:1.6-r1`
+- upstream: official Pfam FTP Tools `PfamScan.tar.gz`
+- default upstream command: `pfam_scan.pl`
+- runtime version: `pfam_scan.pl` script variable and ChangeLog version `1.6`
+- app license: Apache-2.0
+- upstream license: GPL-2.0-or-later
+
+</details>
+
+<details>
+<summary>Installation notes and alternatives</summary>
+
+Install from the public TAFFISH Hub index:
+
+```sh
+taf update
+taf install pfam-scan
+```
+
+Install the exact release:
+
+```sh
+taf install pfam-scan 1.6-r1
+```
+
+To test a local source checkout instead:
+
+```sh
+taf install --from .
+```
+
+</details>
+
+<details>
+<summary>What Is Packaged</summary>
 
 The container installs:
 
@@ -222,7 +279,10 @@ The image includes a tiny synthetic test fixture under
 `/opt/pfam_scan/test-fixtures`. It is only for container smoke tests and must
 not be used as a scientific Pfam database.
 
-## Boundaries
+</details>
+
+<details>
+<summary>Boundaries</summary>
 
 This is a tool app, not a TAFFISH flow. It does not:
 
@@ -236,12 +296,36 @@ Use `interproscan` when you need multi-database protein annotation. Use
 `hmmer` directly when you need generic HMMER workflows rather than PfamScan's
 Pfam metadata, threshold, clan-overlap, active-site, and output handling.
 
-## Platform
+</details>
+
+<details>
+<summary>Platform</summary>
 
 Native `linux/amd64` and `linux/arm64` container builds are declared. The app
 uses source-built HMMER binaries and Perl modules available on Debian 12.
 
-## License And Citation
+</details>
+
+<details>
+<summary>Validation</summary>
+
+The app smoke tests verify:
+
+- `pfam_scan.pl` source version `1.6`
+- upstream help text
+- Perl module loading for PfamScan, BioPerl, IPC::Run, and JSON
+- HMMER 3.4 scanner and HMM helper commands
+- HMMER 2.3.2 `translate`
+- a minimal pressed Pfam-style HMM database scan
+- text output, JSON output, active-site output, and `-translate all`
+
+</details>
+
+## License and Citation
+
+TAFFISH packaging: `Apache-2.0`.
+
+Upstream license information: GPL-2.0-or-later.
 
 TAFFISH packaging files in this repository are Apache-2.0 licensed. Upstream
 PfamScan is GPL-2.0-or-later. Pfam data are CC0. HMMER 3.4 is BSD-3-Clause.
@@ -258,14 +342,6 @@ protocol/paper when appropriate:
 - Coggill and Finn 2008, Current Protocols in Bioinformatics,
   doi: `10.1002/0471250953.bi0205s23`
 
-## Validation
+### Citing TAFFISH
 
-The app smoke tests verify:
-
-- `pfam_scan.pl` source version `1.6`
-- upstream help text
-- Perl module loading for PfamScan, BioPerl, IPC::Run, and JSON
-- HMMER 3.4 scanner and HMM helper commands
-- HMMER 2.3.2 `translate`
-- a minimal pressed Pfam-style HMM database scan
-- text output, JSON output, active-site output, and `-translate all`
+Han K et al. [TAFFISH: shell-native command-level reproducibility for bioinformatics](https://doi.org/10.1093/bioinformatics/btag825). *Bioinformatics*. 2026;42(12):btag825.
