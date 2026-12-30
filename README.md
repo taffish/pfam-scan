@@ -8,6 +8,10 @@ PfamScan searches protein sequences against a user-supplied Pfam library and rep
 
 **[Installation](#installation) · [Data and Databases](#data-and-databases) · [Quick Start](#quick-start) · [Usage](#usage) · [Inputs and Outputs](#inputs-and-outputs) · [Technical Details](#technical-details) · [Citation](#license-and-citation)**
 
+## What's Included
+
+PfamScan 1.6 provides the official Perl script `pfam_scan.pl` for protein domain searches. The launcher also accepts HMMER 3.4 utilities such as `hmmscan` and `hmmpress`, plus HMMER 2.3.2 `translate`. Supply the Pfam library, indexes and metadata separately. Active-site reports also require `active_site.dat`.
+
 ## Installation
 
 New to TAFFISH? [Install TAFFISH](https://github.com/taffish/taffish-docs/blob/main/en/quick-start.en.md#install-taffish) and prepare a supported container backend first.
