@@ -2,9 +2,14 @@
 
 PfamScan searches protein sequences against a user-supplied Pfam library and reports matching domains.
 
-> If you use TAFFISH in your research, please [cite the TAFFISH paper](https://doi.org/10.1093/bioinformatics/btag825).
+PfamScan is developed by the [PfamScan project](https://pfam-docs.readthedocs.io/en/latest/ftp-site.html). [TAFFISH](https://taffish.com) maintains this package and its container images.
 
-**TAFFISH Tool** · `pfam-scan` · `1.6-r1` · [Upstream](https://pfam-docs.readthedocs.io/en/latest/ftp-site.html) · [TAFFISH Hub](https://taffish.github.io/en/apps/pfam-scan/1.6-r1/)
+> If you find TAFFISH useful in your research, please [cite our paper](https://doi.org/10.1093/bioinformatics/btag825).
+
+**TAFFISH Tool** · `pfam-scan` · `1.6-r1`
+
+📖 **Documentation** — Find installation instructions and package help on [TAFFISH Hub](https://taffish.github.io/en/apps/pfam-scan/1.6-r1/).\
+📦 **Container images** — Available on [Docker Hub](https://hub.docker.com/r/taffish/pfam-scan) and [GHCR](https://github.com/taffish/pfam-scan/pkgs/container/pfam-scan).
 
 **[Installation](#installation) · [Data and Databases](#data-and-databases) · [Quick Start](#quick-start) · [Usage](#usage) · [Inputs and Outputs](#inputs-and-outputs) · [Technical Details](#technical-details) · [Citation](#license-and-citation)**
 
